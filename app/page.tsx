@@ -33,14 +33,18 @@ function Matches({ title, list }: { title: string; list: Match[] }) {
       <h2 className="mb-2 font-bold text-[#C4F582]">{title}</h2>
       {list.length === 0 && <p>No matches yet.</p>}
       {list.map((m) => (
-        <div key={m.id} className="flex justify-between gap-3 border-t border-white/10 py-2 text-sm">
+        <Link
+          key={m.id}
+          href={`/match/${m.id}`}
+          className="flex justify-between gap-3 border-t border-white/10 py-2 text-sm hover:bg-white/10"
+        >
           <span>
             {m.home_team ?? "TBD"}{" "}
             <b>{m.home_score === null ? "vs" : `${m.home_score} - ${m.away_score}`}</b>{" "}
             {m.away_team ?? "TBD"}
           </span>
           <span className="shrink-0 text-white/50">{day(m.utc_date)}</span>
-        </div>
+        </Link>
       ))}
     </section>
   );
