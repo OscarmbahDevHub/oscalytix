@@ -7,15 +7,18 @@ export type Match = {
   competition: string;
   utc_date: string;
   status: string;
-  home_team_id: number;
-  home_team: string;
-  away_team_id: number;
-  away_team: string;
-  home_score: number;
-  away_score: number;
+  home_team_id: number | null;
+  home_team: string | null;
+  away_team_id: number | null;
+  away_team: string | null;
+  home_score: number | null;
+  away_score: number | null;
 };
 
-async function form(match: Match, teamId: number) {
+export type Game = { result: "W" | "D" | "L"; text: string };
+
+// Last 5 finished games before this match
+export async function getForm(match: Match, teamId: number): Promise<Game[]> {
   const { data, error } = await supabaseAdmin()
     .from("matches")
     .select("*")
@@ -29,27 +32,43 @@ async function form(match: Match, teamId: number) {
 
   return (data as Match[]).map((m) => {
     const home = m.home_team_id === teamId;
-    const us = home ? m.home_score : m.away_score;
-    const them = home ? m.away_score : m.home_score;
-    const result = us > them ? "W" : us < them ? "L" : "D";
-    return `${result} ${us}-${them} vs ${home ? m.away_team : m.home_team}`;
+    const us = (home ? m.home_score : m.away_score) ?? 0;
+    const them = (home ? m.away_score : m.home_score) ?? 0;
+    return {
+      result: us > them ? "W" : us < them ? "L" : "D",
+      text: `${us}-${them} vs ${home ? m.away_team : m.home_team}`,
+    };
   });
 }
 
-export async function getSummary(match: Match): Promise<string | null> {
+// kind is "preview" before a match, "summary" after it
+export async function getAnalysis(
+  match: Match,
+  kind: "preview" | "summary"
+): Promise<string | null> {
   try {
     const db = supabaseAdmin();
-    const saved = await db.from("summaries").select("content").eq("match_id", match.id).maybeSingle();
+    const saved = await db.from("summaries").select("content")
+      .eq("match_id", match.id).eq("kind", kind).maybeSingle();
+    if (saved.error) throw new Error(saved.error.message);
     if (saved.data) return saved.data.content;
 
-    const homeForm = await form(match, match.home_team_id);
-    const awayForm = await form(match, match.away_team_id);
+    const list = (games: Game[]) =>
+      games.map((g) => `${g.result} ${g.text}`).join(", ") || "none";
+    const homeForm = await getForm(match, match.home_team_id!);
+    const awayForm = await getForm(match, match.away_team_id!);
 
-    const prompt = `Write a football match summary in under 90 words.
-Use ONLY the facts below. Do not mention goalscorers, minutes, players, tactics or anything not listed.
-Final score: ${match.home_team} ${match.home_score}-${match.away_score} ${match.away_team}
-${match.home_team} previous results, newest first: ${homeForm.join(", ") || "none"}
-${match.away_team} previous results, newest first: ${awayForm.join(", ") || "none"}`;
+    const task =
+      kind === "summary"
+        ? `Write a football match summary in under 90 words.
+Final score: ${match.home_team} ${match.home_score}-${match.away_score} ${match.away_team}`
+        : `Write a football match preview in under 90 words. Do not predict a score.
+Upcoming match: ${match.home_team} (home) vs ${match.away_team} (away)`;
+
+    const prompt = `${task}
+Use ONLY the facts given. Do not mention goalscorers, minutes, players, injuries or tactics.
+${match.home_team} previous results, newest first: ${list(homeForm)}
+${match.away_team} previous results, newest first: ${list(awayForm)}`;
 
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
@@ -71,7 +90,7 @@ ${match.away_team} previous results, newest first: ${awayForm.join(", ") || "non
       .trim();
     if (!text) throw new Error("Gemini returned no text");
 
-    await db.from("summaries").upsert({ match_id: match.id, content: text });
+    await db.from("summaries").upsert({ match_id: match.id, kind, content: text });
     return text;
   } catch (error) {
     console.error(error);
