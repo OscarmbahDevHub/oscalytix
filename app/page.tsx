@@ -87,22 +87,24 @@ async function League({ searchParams }: { searchParams: Search }) {
         <Matches title="Next fixtures" list={fixtures.data ?? []} />
       </div>
 
-      <table className="w-full text-left text-sm">
-        <thead className="text-[#C4F582]">
-          <tr><th className="py-2">#</th><th>Team</th><th>P</th><th>GD</th><th>Pts</th></tr>
-        </thead>
-        <tbody>
-          {(table.data ?? []).map((r) => (
-            <tr key={r.team_id} className="border-t border-white/10">
-              <td className="py-2">{r.position}</td>
-              <td><Link href={`/team/${r.team_id}`}>{r.team_name}</Link></td>
-              <td>{r.played}</td>
-              <td>{r.goal_difference}</td>
-              <td className="font-bold">{r.points}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="text-sm">
+        <div className="grid grid-cols-[2rem_1fr_2rem_2.5rem_2.5rem] gap-2 px-2 py-2 font-bold text-[#C4F582]">
+          <span>#</span><span>Team</span><span>P</span><span>GD</span><span>Pts</span>
+        </div>
+        {(table.data ?? []).map((r) => (
+          <Link
+            key={r.team_id}
+            href={`/team/${r.team_id}`}
+            className="grid grid-cols-[2rem_1fr_2rem_2.5rem_2.5rem] gap-2 border-t border-white/10 px-2 py-3 hover:bg-white/10 active:bg-white/20"
+          >
+            <span>{r.position}</span>
+            <span>{r.team_name}</span>
+            <span>{r.played}</span>
+            <span>{r.goal_difference}</span>
+            <span className="font-bold">{r.points}</span>
+          </Link>
+        ))}
+      </div>
     </>
   );
 }
