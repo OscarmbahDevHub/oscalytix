@@ -1,4 +1,4 @@
-drop table if exists public.summaries, public.matches, public.standings;
+drop table if exists public.match_details, public.summaries, public.matches, public.standings;
 
 create table public.standings (
   competition text not null,
@@ -44,3 +44,15 @@ create policy "Public read" on public.summaries for select to anon using (true);
 
 grant select on public.standings, public.matches, public.summaries to anon;
 grant select, insert, update, delete on public.standings, public.matches, public.summaries to service_role;
+
+alter table public.summaries add column kind text not null default 'summary';
+alter table public.summaries drop constraint summaries_pkey;
+alter table public.summaries add primary key (match_id, kind);
+
+create table public.match_details (
+  match_id int primary key references public.matches(id),
+  data jsonb,
+  fetched_at timestamptz not null default now()
+);
+alter table public.match_details enable row level security;
+grant select, insert, update, delete on public.match_details to service_role;

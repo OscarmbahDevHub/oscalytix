@@ -12,6 +12,7 @@ Live demo: https://oscalytix.vercel.app
 - Match pages with team form and head-to-head
 - Team pages with season stats
 - AI match previews and summaries
+- Goals, assists, cards, substitutions and lineups (Highlightly)
 - Daily automatic data sync
 
 ## Tech stack
@@ -28,15 +29,12 @@ Next.js, TypeScript, Tailwind CSS, Supabase (Postgres), Gemini API, Vercel
 1. `npm install`
 2. Create `.env.local` with: `FOOTBALL_DATA_API_KEY`, `GEMINI_API_KEY`,
    `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
-   `SUPABASE_SECRET_KEY`, `CRON_SECRET`
-3. Run `supabase/schema.sql` in the Supabase SQL Editor, then:
-   `alter table public.summaries add column kind text not null default 'summary';`
-   `alter table public.summaries drop constraint summaries_pkey;`
-   `alter table public.summaries add primary key (match_id, kind);`
+   `SUPABASE_SECRET_KEY`, `CRON_SECRET`, `HIGHLIGHTLY_API_KEY`
+3. Run `supabase/schema.sql` in the Supabase SQL Editor (new projects only)
 4. `npm run dev`
 
 ## Limitations
 - Data refreshes once a day, so scores are not live
-- Goal scorers and lineups are not included yet
+- Match events and lineups depend on a free API (100 requests a day)
 
 Football data provided by [football-data.org](https://www.football-data.org).
