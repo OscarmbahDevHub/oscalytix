@@ -95,7 +95,7 @@ async function League({ searchParams }: { searchParams: Search }) {
           {(table.data ?? []).map((r) => (
             <tr key={r.team_id} className="border-t border-white/10">
               <td className="py-2">{r.position}</td>
-              <td>{r.team_name}</td>
+              <td><Link href={`/team/${r.team_id}`}>{r.team_name}</Link></td>
               <td>{r.played}</td>
               <td>{r.goal_difference}</td>
               <td className="font-bold">{r.points}</td>
