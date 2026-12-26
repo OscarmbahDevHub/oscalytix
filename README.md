@@ -7,7 +7,7 @@ Live demo: https://oscalytix.vercel.app
 ![Oscalytix hero](public/hero.png)
 
 ## Features
-- Premier League, La Liga, Serie A, Bundesliga and Champions League
+- Premier League, La Liga, Serie A, Bundesliga, Champions League, Ligue 1, Eredivisie, Primeira Liga, Championship and Brazil Serie A
 - Standings, latest results and upcoming fixtures
 - Match pages with team form and head-to-head
 - Team pages with season stats

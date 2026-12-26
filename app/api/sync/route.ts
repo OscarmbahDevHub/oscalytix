@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 
-export const maxDuration = 120;
+export const maxDuration = 300;
 
-const COMPETITIONS = ["PL", "PD", "SA", "BL1", "CL"];
+const COMPETITIONS = ["PL", "PD", "SA", "BL1", "CL", "FL1", "DED", "PPL", "ELC", "BSA"];
 
 type Team = { id: number | null; name: string | null };
 type Row = {

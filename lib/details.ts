@@ -6,7 +6,7 @@ const LEAGUES: Record<string, { name: string; country?: string }> = {
   PD: { name: "La Liga", country: "ES" },
   SA: { name: "Serie A", country: "IT" },
   BL1: { name: "Bundesliga", country: "DE" },
-  CL: { name: "UEFA Champions League" },
+  CL: { name: "UEFA Champions League" }, FL1: { name: "Ligue 1", country: "FR" }, DED: { name: "Eredivisie", country: "NL" }, PPL: { name: "Primeira Liga", country: "PT" }, ELC: { name: "Championship", country: "GB-ENG" }, BSA: { name: "Serie A", country: "BR" },
 };
 
 type Player = { name: string; number: number };

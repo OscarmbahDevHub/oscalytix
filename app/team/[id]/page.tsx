@@ -6,7 +6,7 @@ import type { Match } from "@/lib/summary";
 const COLORS = { W: "bg-green-600", D: "bg-gray-500", L: "bg-red-600" };
 const NAMES: Record<string, string> = {
   PL: "Premier League", PD: "La Liga", SA: "Serie A",
-  BL1: "Bundesliga", CL: "Champions League",
+  BL1: "Bundesliga", CL: "Champions League", FL1: "Ligue 1", DED: "Eredivisie", PPL: "Primeira Liga", ELC: "Championship", BSA: "Brazil Serie A",
 };
 
 const day = (d: string) =>

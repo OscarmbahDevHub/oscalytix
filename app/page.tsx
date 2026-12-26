@@ -8,7 +8,7 @@ const LEAGUES = [
   { code: "PD", name: "La Liga" },
   { code: "SA", name: "Serie A" },
   { code: "BL1", name: "Bundesliga" },
-  { code: "CL", name: "Champions League" },
+  { code: "CL", name: "Champions League" }, { code: "FL1", name: "Ligue 1" }, { code: "DED", name: "Eredivisie" }, { code: "PPL", name: "Primeira Liga" }, { code: "ELC", name: "Championship" }, { code: "BSA", name: "Brazil Serie A" },
 ];
 
 type Search = Promise<{ league?: string }>;

@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}<footer className="bg-[#131C2B] p-6 text-center text-xs text-white/50">&copy; 2026 OscarmbahDevHub. All rights reserved. Football data by football-data.org.</footer></body>
     </html>
   );
 }
