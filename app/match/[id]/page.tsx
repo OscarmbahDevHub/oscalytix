@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { MatchCentre } from "./match-centre";
 import { supabasePublic } from "@/lib/supabase";
 import { getAnalysis, getForm, type Match } from "@/lib/summary";
 
@@ -87,6 +88,12 @@ async function Details({ params }: { params: Promise<{ id: string }> }) {
         </p>
         <p className="text-lg">{match.away_team ?? "TBD"}</p>
       </div>
+
+      {match.status === "FINISHED" && (
+        <Suspense fallback={<p className="mt-4">Loading events...</p>}>
+          <MatchCentre match={match} />
+        </Suspense>
+      )}
 
       {home && away && (
         <>
