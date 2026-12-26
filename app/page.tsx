@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { supabasePublic } from "@/lib/supabase";
@@ -113,9 +114,22 @@ export default function Home({ searchParams }: { searchParams: Search }) {
   return (
     <main className="min-h-screen bg-[#131C2B] p-6 text-white">
       <div className="mx-auto max-w-4xl">
-        <h1 className="text-3xl font-bold">OSCALYTIX</h1>
-        <p className="font-bold text-[#C4F582]">SPORTS INTELLIGENCE</p>
-        <p className="mb-6 text-[#C4F582]">See Beyond the Score.</p>
+        <div className="relative mb-6 h-64 overflow-hidden rounded-2xl md:h-96">
+          <Image
+            src="/hero.png"
+            alt="Floodlit football stadium at night"
+            fill
+            preload
+            sizes="(max-width: 896px) 100vw, 896px"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-[#131C2B] via-[#131C2B]/50 to-transparent" />
+          <div className="absolute bottom-0 left-0 p-5">
+            <h1 className="text-4xl font-bold md:text-5xl">OSCALYTIX</h1>
+            <p className="font-bold text-[#C4F582]">SPORTS INTELLIGENCE</p>
+            <p className="text-white/90">See Beyond the Score.</p>
+          </div>
+        </div>
         <Suspense fallback={<p>Loading...</p>}>
           <League searchParams={searchParams} />
         </Suspense>
