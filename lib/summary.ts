@@ -70,17 +70,22 @@ Use ONLY the facts given. Do not mention goalscorers, minutes, players, injuries
 ${match.home_team} previous results, newest first: ${list(homeForm)}
 ${match.away_team} previous results, newest first: ${list(awayForm)}`;
 
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY!,
-        },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-      }
-    );
+    let res!: Response;
+    // Try a backup model if the first one is busy
+    for (const model of [MODEL, "gemini-3.1-flash-lite"]) {
+      res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": process.env.GEMINI_API_KEY!,
+          },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+        }
+      );
+      if (res.ok || (res.status !== 503 && res.status !== 429)) break;
+    }
     if (!res.ok) throw new Error(`Gemini error ${res.status}: ${await res.text()}`);
 
     const data = await res.json();
